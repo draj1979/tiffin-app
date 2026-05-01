@@ -1,0 +1,36 @@
+generator client {
+  provider = "prisma-client"
+  output   = "../src/generated/prisma"
+}
+
+datasource db {
+  provider = "sqlite"
+}
+
+model Provider {
+  id          String     @id @default(cuid())
+  name        String
+  cuisine     String
+  description String
+  area        String
+  city        String
+  address     String
+  phone       String
+  whatsapp    String?
+  pricePerMeal Int
+  vegOnly     Boolean    @default(false)
+  rating      Float      @default(0)
+  imageUrl    String?
+  menuItems   MenuItem[]
+  createdAt   DateTime   @default(now())
+}
+
+model MenuItem {
+  id         String   @id @default(cuid())
+  name       String
+  description String
+  dayOfWeek  String
+  mealType   String
+  providerId String
+  provider   Provider @relation(fields: [providerId], references: [id], onDelete: Cascade)
+}
